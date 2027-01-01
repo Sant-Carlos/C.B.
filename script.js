@@ -195,8 +195,8 @@ addEventListener('pointerup', () => { if (arrastar) { arrastar = null; trk.style
       txt.appendChild(el('span', 'abre', 'Abrir experiência'));
       card.setAttribute('draggable', 'false');
       const f = el('article', 'a5'), topo = el('div', 'a5-topo');
-      topo.append(el('span', '', nome), el('span', 'num'));
-      f.append(topo, card);
+      topo.append(el('span', '', nome));
+      f.append(topo, card, el('span', 'num'));
       folhas.push({ f, id: card.id.slice(2), g: grupos.length - 1 });
       pilha.appendChild(f);
     });
@@ -206,14 +206,14 @@ addEventListener('pointerup', () => { if (arrastar) { arrastar = null; trk.style
 
   const folha = (nome, id, ...conteudo) => {
     const f = el('article', 'a5'), topo = el('div', 'a5-topo');
-    topo.append(el('span', '', nome), el('span', 'num'));
-    f.append(topo, ...conteudo); return { f, id, g: -1 };
+    topo.append(el('span', '', nome));
+    f.append(topo, ...conteudo, el('span', 'num')); return { f, id, g: -1 };
   };
   const skills = $('.skills', paper);
   if (skills) folhas.unshift(folha('Síntese', 'skills', skills));
 
   const rosto = el('div', 'rosto');
-  rosto.append(el('h3', '', 'Arquivo de Evidências'), el('p', 'caso', 'Caso nº 027 / 2027'), el('p', '', 'Aqui reúno o que venho aprendendo e construindo no estágio, no negócio da família e na graduação. Escolha por onde começar.'));
+  rosto.append(el('h3', '', 'Arquivo de Evidências'), el('p', '', 'Acesse as seções que lhe interessam.'));
   folhas.unshift(folha('Apresentação', 'rosto', rosto));
   const n = folhas.length;
   const link = (texto, i) => { const b = el('button', '', texto); b.type = 'button'; b.append(el('em', '', String(i + 1))); b.onclick = () => { vaiPara(i); pilha.focus({ preventScroll: true }); }; return b; };
@@ -225,7 +225,7 @@ addEventListener('pointerup', () => { if (arrastar) { arrastar = null; trk.style
     }
     const num = $('.num', x.f);
     num.textContent = `${i + 1} de ${n}`;
-    if (i) { const v = el('button', 'indice', 'Índice'); v.type = 'button'; v.onclick = () => { vaiPara(0); pilha.focus({ preventScroll: true }); }; num.prepend(v); }
+    if (i) { const v = el('button', 'indice', 'Índice'); v.type = 'button'; v.onclick = () => { vaiPara(0); pilha.focus({ preventScroll: true }); }; $('.a5-topo', x.f).append(v); }
     pilha.appendChild(x.f);
   });
 
