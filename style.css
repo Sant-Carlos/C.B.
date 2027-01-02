@@ -219,7 +219,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--fundo
 #m-mural:checked ~ .mov .trk{animation:none;width:auto;flex-wrap:wrap;justify-content:center}
 .nota{flex:none;width:236px;padding:.55rem .55rem .8rem;position:relative;box-shadow:0 4px 10px rgba(0,0,0,.6);transform:rotate(var(--r));color:var(--preto)}
 .nota::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--azul);box-shadow:0 1px 3px rgba(0,0,0,.5);z-index:2}
-.nota .ph{aspect-ratio:4/3;border:0;margin-bottom:.6rem}
+.nota .ph{aspect-ratio:1/1;width:100%;border:0;margin-bottom:.6rem}
 .nota small{display:block;font:800 .62rem var(--fonte-texto);letter-spacing:.16em;text-transform:uppercase;color:rgba(0,0,0,.65);padding:0 .25rem}
 .nota b{display:block;font:800 1rem/1.15 var(--fonte-titulo);margin:.2rem 0 .15rem;padding:0 .25rem}
 .nota .d{display:block;font-size:.84rem;line-height:1.35;padding:0 .25rem}
